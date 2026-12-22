@@ -1,5 +1,7 @@
 # DevOps Capstone Template
 
+![Build Status](https://github.com/ermisis/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
 # devops-capstone-project
 In this lab, you will create a GitHub repository, set up a GitHub Kanban board, develop a user story template, and add user stories to the board. You will then sort these stories to prepare for backlog refinement, refine the product backlog to make it sprint-ready, and finally build a comprehensive sprint plan.
 
