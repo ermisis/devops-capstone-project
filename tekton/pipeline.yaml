@@ -1,10 +1,3 @@
-
-#
-# This pipeline needs the following tasks from Tekton Catalog
-#   - cleanup
-#   - git-clone
-#   - flake8
-#
 ---
 apiVersion: tekton.dev/v1beta1
 kind: Pipeline
@@ -16,8 +9,12 @@ spec:
 
   params:
     - name: repo-url
+      type: string
     - name: branch
+      type: string
       default: main
+    - name: build-image
+      type: string
 
   tasks:
     - name: init
@@ -51,6 +48,29 @@ spec:
         - name: database_uri
           value: "sqlite:///test.db"
         - name: args
-          value: "-v --with-spec --spec-color"
+          value: "-v"
       runAfter:
         - clone
+
+    - name: lint
+      workspaces:
+        - name: source
+          workspace: pipeline-workspace
+      taskRef:
+        name: flake8
+      runAfter:
+        - clone
+
+    - name: build
+      workspaces:
+        - name: source
+          workspace: pipeline-workspace
+      taskRef:
+        name: buildah
+        kind: ClusterTask
+      params:
+        - name: IMAGE
+          value: "$(params.build-image)"
+      runAfter:
+        - tests
+        - lint
